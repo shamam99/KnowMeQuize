@@ -1,12 +1,13 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { Card } from "./ui/card";
 import { Progress } from "./ui/progress";
-import { ArrowLeft, ArrowRight, Check, Plus, Trash2 } from "lucide-react";
+import { ArrowRight, ArrowLeft, Check } from "lucide-react";
 import { RadioGroup, RadioGroupItem } from "./ui/radio-group";
+import * as React from 'react';
+
 
 interface Question {
   question: string;
@@ -91,84 +92,76 @@ export function QuizCreator({ onBack, onQuizCreated }: QuizCreatorProps) {
         <div className="mb-6">
           <Progress value={progress} className="h-2" />
           <p className="text-sm text-muted mt-2">
-            Step {step + 1} of {totalSteps}
+            الخطوة {step + 1} من {totalSteps}
           </p>
         </div>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={step}
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            transition={{ duration: 0.3 }}
-          >
-            <Card className="p-6 md:p-8 shadow-lg rounded-3xl">
-              {step === 0 ? (
-                <div className="space-y-6">
-                  <div>
-                    <h2 className="mb-2">What's your name?</h2>
-                    <p className="text-muted">Let your friends know who created this quiz</p>
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="creator-name">Your Name</Label>
-                    <Input
-                      id="creator-name"
-                      placeholder="Enter your name"
-                      value={creatorName}
-                      onChange={(e) => setCreatorName(e.target.value)}
-                      className="rounded-xl border-2 focus:border-primary"
-                      autoFocus
-                    />
-                  </div>
+        <div className="transition-all duration-300">
+          <Card className="p-6 md:p-8 shadow-lg rounded-3xl">
+            {step === 0 ? (
+              <div className="space-y-6">
+                <div>
+                  <h2 className="mb-2">ما اسمك؟</h2>
+                  <p className="text-muted">دع أصدقاءك يعرفون من أنشأ هذا الاختبار</p>
                 </div>
-              ) : (
-                <div className="space-y-6">
-                  <div>
-                    <h2 className="mb-2">Question {step}</h2>
-                    <p className="text-muted">Create a multiple choice question</p>
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="question">Question</Label>
-                    <Input
-                      id="question"
-                      placeholder="What's my favorite...?"
-                      value={currentQuestion?.question || ""}
-                      onChange={(e) => updateQuestion(step - 1, "question", e.target.value)}
-                      className="rounded-xl border-2 focus:border-primary"
-                      autoFocus
-                    />
-                  </div>
+                <div className="space-y-2">
+                  <Label htmlFor="creator-name">اسمك</Label>
+                  <Input
+                    id="creator-name"
+                    placeholder="أدخل اسمك"
+                    value={creatorName}
+                    onChange={(e) => setCreatorName(e.target.value)}
+                    className="rounded-xl border-2 focus:border-primary"
+                    autoFocus
+                  />
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-6">
+                <div>
+                  <h2 className="mb-2">السؤال {step}</h2>
+                  <p className="text-muted">أنشئ سؤالاً متعدد الخيارات</p>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="question">السؤال</Label>
+                  <Input
+                    id="question"
+                    placeholder="ما هو المفضل لدي...؟"
+                    value={currentQuestion?.question || ""}
+                    onChange={(e) => updateQuestion(step - 1, "question", e.target.value)}
+                    className="rounded-xl border-2 focus:border-primary"
+                    autoFocus
+                  />
+                </div>
 
-                  <div className="space-y-4">
-                    <Label>Answer Options</Label>
-                    <RadioGroup
-                      value={currentQuestion?.correctAnswer.toString() || "0"}
-                      onValueChange={(value) =>
-                        updateQuestion(step - 1, "correctAnswer", parseInt(value))
-                      }
-                    >
-                      {currentQuestion?.options.map((option, idx) => (
-                        <div key={idx} className="flex items-center gap-3">
-                          <RadioGroupItem value={idx.toString()} id={`option-${idx}`} />
-                          <Input
-                            placeholder={`Option ${idx + 1}`}
-                            value={option}
-                            onChange={(e) => updateOption(step - 1, idx, e.target.value)}
-                            className="flex-1 rounded-xl border-2 focus:border-primary"
-                          />
-                        </div>
-                      ))}
-                    </RadioGroup>
-                    <p className="text-sm text-muted">
-                      Select the correct answer by clicking the radio button
-                    </p>
-                  </div>
+                <div className="space-y-4">
+                  <Label>خيارات الإجابة</Label>
+                  <RadioGroup
+                    value={currentQuestion?.correctAnswer.toString() || "0"}
+                    onValueChange={(value) =>
+                      updateQuestion(step - 1, "correctAnswer", parseInt(value))
+                    }
+                  >
+                    {currentQuestion?.options.map((option, idx) => (
+                      <div key={idx} className="flex items-center gap-3">
+                        <RadioGroupItem value={idx.toString()} id={`option-${idx}`} />
+                        <Input
+                          placeholder={`الخيار ${idx + 1}`}
+                          value={option}
+                          onChange={(e) => updateOption(step - 1, idx, e.target.value)}
+                          className="flex-1 rounded-xl border-2 focus:border-primary"
+                        />
+                      </div>
+                    ))}
+                  </RadioGroup>
+                  <p className="text-sm text-muted">
+                    حدد الإجابة الصحيحة بالنقر على الدائرة
+                  </p>
                 </div>
-              )}
-            </Card>
-          </motion.div>
-        </AnimatePresence>
+              </div>
+            )}
+          </Card>
+        </div>
 
         <div className="flex gap-4 mt-6">
           <Button
@@ -176,8 +169,8 @@ export function QuizCreator({ onBack, onQuizCreated }: QuizCreatorProps) {
             variant="outline"
             className="flex-1 rounded-full py-6"
           >
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back
+            <ArrowRight className="w-4 h-4 ml-2" />
+            رجوع
           </Button>
           <Button
             onClick={handleNext}
@@ -186,13 +179,13 @@ export function QuizCreator({ onBack, onQuizCreated }: QuizCreatorProps) {
           >
             {step === 10 ? (
               <>
-                <Check className="w-4 h-4 mr-2" />
-                Create Quiz
+                <Check className="w-4 h-4 ml-2" />
+                إنشاء الاختبار
               </>
             ) : (
               <>
-                Next
-                <ArrowRight className="w-4 h-4 ml-2" />
+                التالي
+                <ArrowLeft className="w-4 h-4 mr-2" />
               </>
             )}
           </Button>
